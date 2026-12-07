@@ -1,4 +1,8 @@
 import React, { useEffect, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { Center } from "@astryxdesign/core/Center";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Spinner } from "@astryxdesign/core/Spinner";
 import { Shell } from "./components/layout/Shell";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { OrganizationProvider } from "./context/OrganizationContext";
@@ -20,12 +24,9 @@ const AppContent: React.FC<{
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center space-y-3">
-        <div className="w-8 h-8 rounded-full border-2 border-[#B76E79] border-t-transparent animate-spin" />
-        <span className="text-xs font-mono text-apple-text-secondary">
-          Authenticating Customer Workspace...
-        </span>
-      </div>
+      <Center height="100dvh">
+        <Spinner size="xl" label="Authenticating customer workspace..." />
+      </Center>
     );
   }
 
@@ -67,13 +68,11 @@ const AppContent: React.FC<{
           "/analytics",
           "/settings",
         ].includes(currentPath) && (
-          <div className="p-12 text-center space-y-4">
-            <h2 className="text-xl font-display font-semibold text-apple-text">404 — Route Not Found</h2>
-            <p className="text-xs text-apple-text-secondary font-mono">The requested path '{currentPath}' does not exist.</p>
-            <button onClick={() => navigate("/dashboard")} className="apple-btn-primary text-xs px-4 py-2">
-              Return to Dashboard
-            </button>
-          </div>
+          <EmptyState
+            title="Page not found"
+            description={`The requested path '${currentPath}' does not exist.`}
+            actions={<Button label="Return to Dashboard" variant="primary" onClick={() => navigate("/dashboard")} />}
+          />
         )}
       </Shell>
     </OrganizationProvider>
